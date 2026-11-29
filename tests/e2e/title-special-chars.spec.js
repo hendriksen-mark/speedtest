@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 const { baseUrls } = require("./helpers/env");
 
 const specialTitle = "Grüße \"Tempo\" 'Österreich'";
-const specialTagline = 'No "Flash", <No Java>\nNo Websockets & No Bullsh*t';
+const specialTagline = 'No "Flash", <No Java>\nNo Websockets & No Bullsh*t\nhttp://192.168.1.2:8084';
 const apostropheTagline = "It'd rather be fast!";
 
 test.describe("TITLE and TAGLINE special characters", () => {
@@ -11,8 +11,11 @@ test.describe("TITLE and TAGLINE special characters", () => {
     await expect(page).toHaveTitle(`${specialTitle} - Free and Open Source Speedtest`);
     await expect(page.locator("main > h1")).toHaveText(specialTitle);
     const tagline = page.locator("main > p.tagline");
-    await expect(tagline).toHaveJSProperty("textContent", specialTagline.replace("\n", ""));
-    await expect(tagline.locator("br")).toHaveCount(1);
+    await expect(tagline).toHaveJSProperty("textContent", specialTagline.split("\n").join(""));
+    await expect(tagline.locator("br")).toHaveCount(2);
+    await expect(tagline.locator("a")).toHaveAttribute("href", "http://192.168.1.2:8084");
+    await expect(tagline.locator("a")).toHaveAttribute("target", "_blank");
+    await expect(tagline.locator("a")).toHaveAttribute("rel", "noopener noreferrer");
   });
 
   test("classic heading supports umlauts and quotes", async ({ page }) => {

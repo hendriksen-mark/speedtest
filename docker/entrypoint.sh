@@ -142,6 +142,7 @@ if [[ "$MODE" == "frontend" || "$MODE" == "dual" ||  "$MODE" == "standalone" ]];
     TAGLINE_NORMALIZED=${TAGLINE//$'\r'/}
     TAGLINE_HTML_ESCAPED=$(html_escape "$TAGLINE_NORMALIZED")
     TAGLINE_HTML_ESCAPED=${TAGLINE_HTML_ESCAPED//$'\n'/<br>}
+    TAGLINE_HTML_ESCAPED=$(printf '%s' "$TAGLINE_HTML_ESCAPED" | sed -E 's#(https?://[^<[:space:]]+)#<a href="\1" target="_blank" rel="noopener noreferrer">\1</a>#g')
     TAGLINE_ESCAPED=$(sed_escape "$TAGLINE_HTML_ESCAPED")
     sed -i "s/<p class=\"tagline\">No Flash, No Java, No Websockets, No Bullsh\\*t<\\/p>/<p class=\"tagline\">$TAGLINE_ESCAPED<\\/p>/g" /var/www/html/index-modern.html
   fi

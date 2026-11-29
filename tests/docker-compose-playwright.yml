@@ -30,6 +30,7 @@ services:
       TAGLINE: |-
         No "Flash", <No Java>
         No Websockets & No Bullsh*t
+        http://192.168.1.2:8084
     ports:
       - "18185:8080"
 
