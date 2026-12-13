@@ -72,7 +72,8 @@ services:
       context: ..
       dockerfile: Dockerfile
     depends_on:
-      - backend-testpoint
+      backend-testpoint:
+        condition: service_healthy
     environment:
       - MODE=frontend
       - WEBPORT=8080
@@ -86,7 +87,8 @@ services:
       context: ..
       dockerfile: Dockerfile
     depends_on:
-      - backend-testpoint
+      backend-testpoint:
+        condition: service_healthy
     environment:
       - MODE=frontend
       - WEBPORT=8080
@@ -99,7 +101,8 @@ services:
       context: ..
       dockerfile: Dockerfile
     depends_on:
-      - backend-testpoint
+      backend-testpoint:
+        condition: service_healthy
     environment:
       - MODE=dual
       - WEBPORT=8080

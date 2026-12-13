@@ -1,7 +1,7 @@
 # LibreSpeed
 
 > by Federico Dossena
-> Version 6.3.1
+> Version 6.3.2
 > [https://github.com/librespeed/speedtest/](https://github.com/librespeed/speedtest/)
 
 ## Introduction
@@ -251,6 +251,11 @@ Replace the demo servers with your test points. Each server in the list is an ob
 * `"getIpURL"`: path to getIP on this server (getIP.php or replacement)
 
 None of these parameters can be omitted.
+
+The modern frontend also accepts optional `sponsorName` and `sponsorURL` fields.
+It displays server and sponsor names as plain text and links the sponsor name
+when the URL resolves to HTTP or HTTPS. Relative and protocol-relative URLs
+are resolved against the frontend page.
 
 __Important__: You can't mix HTTP with HTTPS; if the frontend uses HTTP, you won't be able to connect to HTTPS backends, and viceversa.
 
