@@ -39,9 +39,9 @@
   },
   "homepage": "https://github.com/librespeed/speedtest#readme",
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "eslint": "^10.16.0",
-    "prettier": "^3.10.1"
+    "@playwright/test": "^1.66.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3"
   },
   "files": [
     "speedtest.js",
